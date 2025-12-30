@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Page</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("https://picsum.photos/1920/1080?blur") no-repeat center center/cover;
+    position: relative;
+    overflow: hidden;
+  }
+  body::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(0,0,0,0.5);
+  }
+  .subscription-box {
+    position: relative;
+    z-index: 1;
+    width: 400px;
+    padding: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    backdrop-filter: blur(12px);
+    animation: fadeIn 1.5s ease-in-out;
+    color: #fff;
+  }
+  .subscription-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .subscription-box input, .subscription-box select, .subscription-box button {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .subscription-box input {
+    background: rgba(255,255,255,0.8);
+  }
+  .subscription-box input:focus { background: #fff; box-shadow: 0 0 8px rgba(255,255,255,0.8); }
+  .subscription-box button {
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .subscription-box button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #764ba2, #667eea);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Butterfly animation */
+  .butterfly {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: url('https://i.ibb.co/S7Vv0Dz/butterfly.png') no-repeat center/contain;
+    animation: fly 10s infinite linear;
+  }
+  @keyframes fly {
+    0% { transform: translate(0,0) rotate(0deg);}
+    25% { transform: translate(200px,50px) rotate(45deg);}
+    50% { transform: translate(0px,150px) rotate(90deg);}
+    75% { transform: translate(-200px,50px) rotate(135deg);}
+    100% { transform: translate(0,0) rotate(180deg);}
+  }
+
+  /* Hide extra fields initially */
+  .extra-fields { display: none; }
+
+</style>
+</head>
+<body>
+
+<div class="subscription-box">
+  <h2>Subscription Page</h2>
+  <form id="subscriptionForm">
+    <select id="roleSelect" required>
+      <option value="">Select Role</option>
+      <option value="student">Student</option>
+      <option value="faculty">Faculty</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <div class="extra-fields" id="studentFacultyFields">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="text" id="year" placeholder="Year of Study / Passed Out" required>
+      <input type="text" id="username" placeholder="Set Username" required>
+      <input type="password" id="password" placeholder="Set Password" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <label style="color:white;">Upload ID Card:</label>
+      <input type="file" id="idCard" accept="image/*" required>
+      <label style="color:white;">Upload Selfie with ID:</label>
+      <input type="file" id="selfie" accept="image/*" required>
+    </div>
+
+    <div class="extra-fields" id="adminFields">
+      <input type="text" id="adminUsername" placeholder="Username" value="RMN@placement.in" readonly>
+      <input type="password" id="adminPassword" placeholder="Password" value="raja1114#" readonly>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<div class="butterfly"></div>
+
+<script>
+  const roleSelect = document.getElementById('roleSelect');
+  const studentFacultyFields = document.getElementById('studentFacultyFields');
+  const adminFields = document.getElementById('adminFields');
+
+  roleSelect.addEventListener('change', function(){
+    if(this.value === 'student' || this.value === 'faculty'){
+      studentFacultyFields.style.display = 'block';
+      adminFields.style.display = 'none';
+    } else if(this.value === 'admin'){
+      studentFacultyFields.style.display = 'none';
+      adminFields.style.display = 'block';
+    } else {
+      studentFacultyFields.style.display = 'none';
+      adminFields.style.display = 'none';
+    }
+  });
+
+  document.getElementById('subscriptionForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Form Submitted!');
+    // Here you can handle verification and storage logic
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Prep Dashboard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+  body {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    min-height: 100vh;
+    color:#fff;
+  }
+
+  header {
+    background: rgba(0,0,0,0.5);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top:0;
+  }
+
+  header h1 { font-size:24px; }
+  header nav a {
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:600;
+    transition: 0.3s;
+  }
+  header nav a:hover { color: #ffd700; }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 40px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius:15px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  }
+  .card h3 { margin-bottom:15px; font-size:20px; }
+  .card p { font-size:14px; }
+
+  /* Buttons */
+  .card button {
+    margin-top:15px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background: linear-gradient(135deg,#ffd700,#ff7f50);
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  .card button:hover { transform: scale(1.05); }
+
+  /* Analytics section */
+  #analytics {
+    padding:40px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(8px);
+    border-radius:15px;
+    margin: 20px 40px;
+    text-align: center;
+  }
+  #analytics h2 { margin-bottom:20px; }
+  #analytics p { font-size:16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Placement Prep Dashboard</h1>
+  <nav>
+    <a href="#grammar">Grammar</a>
+    <a href="#aptitude">Aptitude</a>
+    <a href="#coding">Coding</a>
+    <a href="#chatbot">Chatbot</a>
+    <a href="#analytics">Analytics</a>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- Grammar -->
+  <div class="card" id="grammar">
+    <h3>Grammar Assessment</h3>
+    <p>Practice grammar quizzes and improve your communication skills.</p>
+    <button onclick="alert('Grammar Quiz Coming Soon!')">Start Quiz</button>
+  </div>
+
+  <!-- Aptitude -->
+  <div class="card" id="aptitude">
+    <h3>Aptitude Tests</h3>
+    <p>Sharpen your logical reasoning and problem-solving skills.</p>
+    <button onclick="alert('Aptitude Test Coming Soon!')">Start Test</button>
+  </div>
+
+  <!-- Coding -->
+  <div class="card" id="coding">
+    <h3>Coding Practice</h3>
+    <p>Practice coding problems to ace technical interviews.</p>
+    <button onclick="alert('Coding Section Coming Soon!')">Start Coding</button>
+  </div>
+
+  <!-- Chatbot -->
+  <div class="card" id="chatbot">
+    <h3>Chatbot Guidance</h3>
+    <p>Get instant guidance and tips from AI-powered chatbot.</p>
+    <button onclick="alert('Chatbot Coming Soon!')">Chat Now</button>
+  </div>
+</div>
+
+<!-- Analytics -->
+<div id="analytics">
+  <h2>Performance Analytics</h2>
+  <p>Total Quizzes Attempted: <span id="quizzes">0</span></p>
+  <p>Total Coding Challenges Solved: <span id="codingSolved">0</span></p>
+  <p>Average Score: <span id="avgScore">0%</span></p>
+</div>
+
+<script>
+  // Example analytics (replace with real data)
+  const quizzes = document.getElementById('quizzes');
+  const codingSolved = document.getElementById('codingSolved');
+  const avgScore = document.getElementById('avgScore');
+
+  // Simulate dynamic data (for demo)
+  let quizCount = Math.floor(Math.random()*10)+1;
+  let codingCount = Math.floor(Math.random()*15)+1;
+  let score = Math.floor(Math.random()*100);
+
+  quizzes.innerText = quizCount;
+  codingSolved.innerText = codingCount;
+  avgScore.innerText = score + '%';
+</script>
+
+</body>
+</html>
